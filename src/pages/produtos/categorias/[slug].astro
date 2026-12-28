@@ -1,0 +1,37 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import products from '../../../data/products.json';
+import categories from '../../../data/site.json';
+
+export function getStaticPaths() {
+  return categories.categories.map((category) => ({
+    params: { slug: category.slug },
+    props: { category },
+  }));
+}
+
+const category = categories.categories.find((item) => item.slug === Astro.params.slug);
+const categoryProducts = products.filter((product) => product.available && product.category === category?.name);
+
+if (!category) {
+  return Astro.redirect('/mimosnacaneca/produtos/');
+}
+---
+
+<Layout title={`${category.name} — Mimos na Caneca`}>
+  <SiteHeader />
+
+  <main class="catalog-page">
+    <div class="detail-breadcrumb"><a href="/mimosnacaneca/">Início</a> / <a href="/mimosnacaneca/produtos/">Presentes</a> / {category.name}</div>
+    <div class="catalog-heading">
+      <p class="eyebrow">{category.kicker}</p>
+      <h1>{category.name}</h1>
+      <p>{categoryProducts.length} opções para escolher seu próximo mimo.</p>
+    </div>
+    <div class="product-grid">
+      {categoryProducts.map((product) => <ProductCard product={product} />)}
+    </div>
+  </main>
+</Layout>

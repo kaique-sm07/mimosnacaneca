@@ -20,12 +20,13 @@ html { scroll-behavior: smooth; }
 body { margin: 0; overflow-x: hidden; }
 body {
   background-color: var(--paper);
-  background-image: linear-gradient(rgba(245, 233, 222, .58), rgba(245, 233, 222, .58)), url('/mimosnacaneca/images/brand/background-roses.jpg');
+  background-image: linear-gradient(rgba(245, 233, 222, .64), rgba(245, 233, 222, .64)), url('/mimosnacaneca/images/brand/background-roses.jpg');
   background-position: center top;
   background-size: cover;
   background-attachment: fixed;
 }
 a { color: inherit; text-decoration: none; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
 img { display: block; max-width: 100%; }
 
 .site-header, .site-footer {
@@ -54,6 +55,9 @@ nav span, .button span, .product-cta span, .text-link span { font-size: 1rem; ma
 .menu-panel nav a { border-bottom: 1px solid var(--line); font-size: .75rem; padding: 14px 0; }
 .menu-panel nav a:hover { color: var(--red); }
 .menu-panel nav .menu-whatsapp { background: var(--rose); border: 0; margin-top: 15px; padding: 13px 12px; }
+.instagram-link { align-items: center; display: inline-flex; font: .64rem 'DM Mono', monospace; gap: 7px; text-transform: uppercase; }
+.instagram-link svg { fill: none; height: 18px; stroke: currentColor; stroke-width: 1.7; width: 18px; }
+.instagram-link svg circle:last-child { fill: currentColor; stroke: none; }
 
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr); margin: 0 auto; max-width: 1180px; min-height: 560px; padding: 35px 4vw 70px; }
 .hero-copy { align-self: center; padding-bottom: 25px; position: relative; z-index: 1; }
@@ -69,7 +73,7 @@ em { font-family: 'Playfair Display', serif; font-weight: 500; }
 .button-outline { border: 1px solid var(--ink); margin-top: 45px; }
 .hero-art { align-items: center; display: flex; justify-content: center; min-height: 510px; position: relative; }
 .hero-art img { aspect-ratio: 4 / 5; border: 12px solid var(--cream); filter: saturate(.9); object-fit: cover; position: relative; transform: rotate(2deg); width: min(460px, 82%); z-index: 1; }
-.hero-sticker { align-items: center; background: var(--rose); border-radius: 50%; color: var(--ink); display: flex; font: 1rem/1.05 'Playfair Display', serif; height: 100px; justify-content: center; left: 3%; position: absolute; text-align: center; top: 11%; transform: rotate(-15deg); width: 100px; z-index: 2; }
+.hero-sticker { align-items: center; background: var(--rose); border-radius: 50%; color: var(--ink); display: flex; font: .9rem/1.05 'Playfair Display', serif; height: 112px; justify-content: center; left: 3%; padding: 12px; position: absolute; text-align: center; top: 11%; transform: rotate(-15deg); width: 112px; z-index: 2; }
 
 .category-links { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); margin: 0 auto; max-width: 1320px; padding: 0 4vw 85px; }
 .category-link { display: flex; flex-direction: column; min-height: 190px; padding: 22px 24px; transition: transform .25s ease; }
@@ -90,7 +94,7 @@ em { font-family: 'Playfair Display', serif; font-weight: 500; }
 .manifesto-details p { font-size: .86rem; line-height: 1.45; }
 .text-link { border-bottom: 1px solid var(--ink); display: inline-block; font: .64rem 'DM Mono', monospace; padding-bottom: 7px; text-transform: uppercase; }
 
-.collection { margin: 0 auto; max-width: 1320px; padding: 85px 5vw 100px; }
+.collection { margin: 0 auto; max-width: 1320px; padding: 85px 5vw 45px; }
 .section-heading { align-items: end; display: flex; justify-content: space-between; margin-bottom: 56px; }
 .section-heading .eyebrow { margin-bottom: 20px; }
 .section-heading h2 { font-size: clamp(3rem, 6vw, 6.1rem); font-weight: 500; letter-spacing: -.08em; line-height: .85; margin: 0; }
@@ -144,17 +148,24 @@ em { font-family: 'Playfair Display', serif; font-weight: 500; }
 .detail-price { display: flex; flex-direction: column; font: 1rem 'DM Mono', monospace; margin: 32px 0; }
 .detail-price del { color: #857c74; font-size: .75rem; margin-bottom: 5px; }
 .detail-price strong { font-size: 1.8rem; }
-.detail-button { min-width: 260px; }
+.detail-button { background: var(--red); color: var(--paper); font-size: .9rem; font-weight: 500; min-width: 290px; padding: 21px 22px; }
 .detail-note { color: #777169; font-size: .73rem; line-height: 1.5; margin-top: 18px; max-width: 290px; }
+.detail-info { border-top: 1px solid var(--line); display: grid; gap: 18px; margin-top: 30px; max-width: 410px; padding-top: 18px; }
+.detail-info strong { display: block; font: .66rem 'DM Mono', monospace; margin-bottom: 8px; text-transform: uppercase; }
+.detail-info p, .detail-info li { color: #655b58; font-size: .82rem; line-height: 1.45; margin: 0; }
+.detail-info ul { list-style: none; margin: 0; padding: 0; }
+.detail-info li::before { content: '·'; margin-right: 7px; }
+.mobile-buy { display: none; }
 .catalog-page { margin: 0 auto; max-width: 1320px; padding: 40px 5vw 140px; }
 .catalog-heading { margin: 70px 0 75px; }
 .catalog-heading h1 { font-size: clamp(4rem, 8vw, 8rem); margin-bottom: 25px; }
 .catalog-heading p:last-child { font-size: .95rem; line-height: 1.5; max-width: 320px; }
 
-.closing { align-items: center; background: var(--coffee); color: var(--paper); display: flex; flex-direction: column; min-height: 320px; padding: 70px 20px; text-align: center; }
-.closing .eyebrow { color: var(--rose); }
+.closing { align-items: center; background: transparent; color: var(--ink); display: flex; flex-direction: column; min-height: 0; padding: 20px 20px 45px; text-align: center; }
+.closing .eyebrow { color: var(--red); }
 .closing h2 { margin-bottom: 42px; }
-.closing h2 em { color: var(--rose); }
+.closing h2 em { color: var(--red); }
+.closing .button-light { background: var(--rose); color: var(--ink); max-width: 430px; text-align: center; }
 .site-footer { font: .6rem 'DM Mono', monospace; gap: 20px; padding-bottom: 30px; padding-top: 30px; text-transform: uppercase; }
 .site-footer p { margin: 0; }
 
@@ -189,6 +200,9 @@ em { font-family: 'Playfair Display', serif; font-weight: 500; }
   .detail-layout { display: flex; flex-direction: column; gap: 42px; }
   .detail-copy { width: 100%; }
   .detail-copy h1 { font-size: clamp(3.5rem, 15vw, 6rem); }
+  .detail-info { gap: 15px; }
+  .mobile-buy { background: var(--red); bottom: 14px; color: var(--paper); display: flex; font: .8rem 'DM Mono', monospace; justify-content: space-between; left: 16px; padding: 18px 20px; position: fixed; right: 16px; text-transform: uppercase; z-index: 20; }
+  body:has(.mobile-buy) { padding-bottom: 80px; }
   .catalog-page { padding-top: 25px; }
   .catalog-heading { margin: 55px 0 45px; }
   .site-footer { align-items: start; flex-direction: column; }

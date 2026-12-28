@@ -31,13 +31,30 @@ const whatsappUrl = `https://wa.me/${site.whatsappNumber}?text=${encodeURICompon
         <p class="eyebrow">{product.category}</p>
         <h1>{product.name}</h1>
         <p class="detail-description">{product.description}</p>
+        <div class="detail-info">
+          <div>
+            <strong>O que acompanha</strong>
+            <ul>
+              {product.includes.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+          <div>
+            <strong>Personalização</strong>
+            <p>{product.personalizable ? 'Consulte possibilidades pelo WhatsApp.' : 'Consulte disponibilidade pelo WhatsApp.'}</p>
+          </div>
+          <div>
+            <strong>Entrega</strong>
+            <p>{product.delivery}</p>
+          </div>
+        </div>
         <div class="detail-price">
           {product.promotionalPrice && <del>De R$ {product.price.toFixed(2).replace('.', ',')}</del>}
           <strong>R$ {currentPrice.toFixed(2).replace('.', ',')}</strong>
         </div>
-        <a class="button button-dark detail-button" href={whatsappUrl} target="_blank" rel="noreferrer">Pedir <span>↗</span></a>
+        <a class="button button-dark detail-button" href={whatsappUrl} target="_blank" rel="noreferrer">Comprar <span>↗</span></a>
         <p class="detail-note">Você conversa diretamente com a gente para confirmar disponibilidade, personalização e entrega.</p>
       </div>
     </section>
   </main>
+  <a class="mobile-buy" href={whatsappUrl} target="_blank" rel="noreferrer">Comprar <span>↗</span></a>
 </Layout>

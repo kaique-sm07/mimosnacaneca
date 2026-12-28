@@ -1,24 +1,31 @@
 {
   "hero": {
-    "eyebrow": "Kits que chegam com carinho",
+    "eyebrow": "Presente feito a mão, que encanta quem recebe",
     "title": "Presentes que dão gosto.",
-    "intro": "Canecas, doces, cafés da manhã e kits montados à mão para transformar qualquer ocasião em uma memória gostosa."
+    "intro": "Canecas, doces, cafés da manhã e kits montados à mão para transformar qualquer ocasião em uma memória gostosa.",
+    "sticker": "detalhes cheios de carinho"
   },
   "categories": [
     {
-      "name": "Café da manhã",
+      "name": "Cesta café da manhã",
+      "slug": "cesta-cafe-da-manha",
       "kicker": "começar bem",
       "tone": "coffee"
     },
     {
       "name": "Datas especiais",
+      "slug": "datas-especiais",
       "kicker": "celebrar junto",
       "tone": "occasion"
     },
     {
-      "name": "Amor & carinho",
+      "name": "Mimos especiais",
+      "slug": "mimos-especiais",
       "kicker": "um gesto bonito",
       "tone": "love"
     }
-  ]
+  ],
+  "closing": {
+    "cta": "Quer um mimo personalizado? Nos chame aqui"
+  }
 }
