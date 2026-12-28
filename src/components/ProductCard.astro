@@ -1,0 +1,36 @@
+---
+
+interface Product {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  promotionalPrice?: number;
+  image: string;
+  category: string;
+  available: boolean;
+  alt: string;
+}
+
+const { product } = Astro.props as { product: Product };
+const currentPrice = product.promotionalPrice ?? product.price;
+---
+
+<article class="product-card">
+  <a class="product-image" href={`/mimosnacaneca/produtos/${product.id}/`} aria-label={`Ver detalhes de ${product.name}`}>
+    <img src={product.image} alt={product.alt} loading="lazy" />
+    {product.promotionalPrice && <span class="product-tag">Edição especial</span>}
+  </a>
+  <div class="product-copy">
+    <p class="product-category">{product.category}</p>
+    <h3><a href={`/mimosnacaneca/produtos/${product.id}/`}>{product.name}</a></h3>
+    <p class="product-description">{product.description}</p>
+    <div class="product-footer">
+      <div class="price">
+        {product.promotionalPrice && <del>R$ {product.price.toFixed(2).replace('.', ',')}</del>}
+        <strong>R$ {currentPrice.toFixed(2).replace('.', ',')}</strong>
+      </div>
+      <a class="product-cta" href={`/mimosnacaneca/produtos/${product.id}/`}>Ver detalhes <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</article>

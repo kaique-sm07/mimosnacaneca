@@ -1,0 +1,43 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { site } from '../../config/site';
+import products from '../../data/products.json';
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { id: product.id },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const currentPrice = product.promotionalPrice ?? product.price;
+const message = `${site.whatsappMessage} ${product.name} — R$ ${currentPrice.toFixed(2).replace('.', ',')}.`;
+const whatsappUrl = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
+---
+
+<Layout title={`${product.name} — ${site.name}`} description={product.description}>
+  <SiteHeader />
+
+  <main class="detail-page">
+    <div class="detail-breadcrumb"><a href="/mimosnacaneca/">Início</a> / {product.category} / {product.name}</div>
+    <section class="detail-layout">
+      <div class="detail-image">
+        <img src={product.image} alt={product.alt} />
+        {product.promotionalPrice && <span class="product-tag">Edição especial</span>}
+      </div>
+      <div class="detail-copy">
+        <p class="eyebrow">{product.category}</p>
+        <h1>{product.name}</h1>
+        <p class="detail-description">{product.description}</p>
+        <div class="detail-price">
+          {product.promotionalPrice && <del>De R$ {product.price.toFixed(2).replace('.', ',')}</del>}
+          <strong>R$ {currentPrice.toFixed(2).replace('.', ',')}</strong>
+        </div>
+        <a class="button button-dark detail-button" href={whatsappUrl} target="_blank" rel="noreferrer">Pedir <span>↗</span></a>
+        <p class="detail-note">Você conversa diretamente com a gente para confirmar disponibilidade, personalização e entrega.</p>
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import products from '../data/products.json';
+
+const promotionalProducts = products.filter((product) => product.available && product.promotionalPrice);
+---
+
+<Layout title="Promoções — Buquê na Caneca">
+  <SiteHeader />
+
+  <main class="catalog-page">
+    <div class="detail-breadcrumb"><a href="/mimosnacaneca/">Início</a> / Promoções</div>
+    <div class="catalog-heading">
+      <p class="eyebrow">Presentes especiais</p>
+      <h1>Achadinhos<br /><em>da vez.</em></h1>
+      <p>Condições especiais para presentear com carinho e aproveitar enquanto durar o estoque.</p>
+    </div>
+    <div class="product-grid">
+      {promotionalProducts.map((product) => <ProductCard product={product} />)}
+    </div>
+  </main>
+</Layout>

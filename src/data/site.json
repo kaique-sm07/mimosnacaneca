@@ -1,0 +1,24 @@
+{
+  "hero": {
+    "eyebrow": "Kits que chegam com carinho",
+    "title": "Presentes que dão gosto.",
+    "intro": "Canecas, doces, cafés da manhã e kits montados à mão para transformar qualquer ocasião em uma memória gostosa."
+  },
+  "categories": [
+    {
+      "name": "Café da manhã",
+      "kicker": "começar bem",
+      "tone": "coffee"
+    },
+    {
+      "name": "Datas especiais",
+      "kicker": "celebrar junto",
+      "tone": "occasion"
+    },
+    {
+      "name": "Amor & carinho",
+      "kicker": "um gesto bonito",
+      "tone": "love"
+    }
+  ]
+}

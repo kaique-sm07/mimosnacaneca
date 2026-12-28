@@ -1,0 +1,26 @@
+[
+  {
+    "date": "08 · março",
+    "name": "Dia da Mulher",
+    "description": "carinho em cada detalhe",
+    "tone": "mothers"
+  },
+  {
+    "date": "maio · especial",
+    "name": "Dia das Mães",
+    "description": "presentes para quem cuida",
+    "tone": "mothers-day"
+  },
+  {
+    "date": "para celebrar",
+    "name": "Amor & carinho",
+    "description": "pequenos presentes, grandes sentimentos",
+    "tone": "love"
+  },
+  {
+    "date": "para começar bem",
+    "name": "Café da manhã",
+    "description": "um bom dia em forma de presente",
+    "tone": "coffee"
+  }
+]

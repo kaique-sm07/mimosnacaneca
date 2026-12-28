@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import occasions from '../data/occasions.json';
+---
+
+<Layout title="Ocasiões — Buquê na Caneca">
+  <SiteHeader />
+
+  <main class="catalog-page occasions-page">
+    <div class="detail-breadcrumb"><a href="/mimosnacaneca/">Início</a> / Ocasiões</div>
+    <div class="catalog-heading">
+      <p class="eyebrow">Escolha pelo momento</p>
+      <h1>Todo motivo<br />merece um <em>gesto.</em></h1>
+      <p>Encontre uma ideia para celebrar, agradecer ou simplesmente fazer alguém sorrir.</p>
+    </div>
+    <div class="occasion-grid">
+      {occasions.map((occasion) => (
+        <a class:list={['occasion-card', `occasion-${occasion.tone}`]} href="/mimosnacaneca/produtos/">
+          <span>{occasion.date}</span>
+          <strong>{occasion.name}</strong>
+          <small>{occasion.description} ↗</small>
+        </a>
+      ))}
+    </div>
+  </main>
+</Layout>

@@ -1,0 +1,28 @@
+---
+import { site } from '../config/site';
+
+const whatsappUrl = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent('Olá! Quero montar um presente na caneca.')}`;
+---
+
+<header class="site-header">
+  <a class="brand" href="/mimosnacaneca/" aria-label={`${site.name}, início`}>
+    <img class="brand-logo" src="/mimosnacaneca/images/brand/logo-mimos-na-caneca.jpg" alt="" />
+    <span>{site.name}</span>
+  </a>
+  <details class="menu-drawer">
+    <summary class="menu-trigger" aria-label="Abrir menu">
+      <span>Menu</span>
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+    </summary>
+    <div class="menu-panel">
+      <p class="eyebrow">Navegação</p>
+      <nav aria-label="Navegação principal">
+        <a href="/mimosnacaneca/">Início</a>
+        <a href="/mimosnacaneca/produtos/">Presentes</a>
+        <a href="/mimosnacaneca/promocoes/">Promoções</a>
+        <a href="/mimosnacaneca/ocasioes/">Ocasiões</a>
+        <a class="menu-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer">Montar meu presente <span>↗</span></a>
+      </nav>
+    </div>
+  </details>
+</header>
