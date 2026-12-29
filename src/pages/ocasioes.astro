@@ -8,7 +8,7 @@ import occasions from '../data/occasions.json';
   <SiteHeader />
 
   <main class="catalog-page occasions-page">
-    <div class="detail-breadcrumb"><a href="/mimosnacaneca/">Início</a> / Ocasiões</div>
+    <div class="detail-breadcrumb"><a href="/">Início</a> / Ocasiões</div>
     <div class="catalog-heading">
       <p class="eyebrow">Escolha pelo momento</p>
       <h1>Todo motivo<br />merece um <em>gesto.</em></h1>
@@ -16,7 +16,7 @@ import occasions from '../data/occasions.json';
     </div>
     <div class="occasion-grid">
       {occasions.map((occasion) => (
-        <a class:list={['occasion-card', `occasion-${occasion.tone}`]} href="/mimosnacaneca/produtos/">
+        <a class:list={['occasion-card', `occasion-${occasion.tone}`]} href="/produtos/">
           <span>{occasion.date}</span>
           <strong>{occasion.name}</strong>
           <small>{occasion.description} ↗</small>

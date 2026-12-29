@@ -16,7 +16,7 @@ const category = categories.categories.find((item) => item.slug === Astro.params
 const categoryProducts = products.filter((product) => product.available && product.category === category?.name);
 
 if (!category) {
-  return Astro.redirect('/mimosnacaneca/produtos/');
+  return Astro.redirect('/produtos/');
 }
 ---
 
@@ -24,7 +24,7 @@ if (!category) {
   <SiteHeader />
 
   <main class="catalog-page">
-    <div class="detail-breadcrumb"><a href="/mimosnacaneca/">Início</a> / <a href="/mimosnacaneca/produtos/">Presentes</a> / {category.name}</div>
+    <div class="detail-breadcrumb"><a href="/">Início</a> / <a href="/produtos/">Presentes</a> / {category.name}</div>
     <div class="catalog-heading">
       <p class="eyebrow">{category.kicker}</p>
       <h1>{category.name}</h1>

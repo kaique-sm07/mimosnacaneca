@@ -21,7 +21,7 @@ const whatsappUrl = `https://wa.me/${site.whatsappNumber}?text=${encodeURICompon
   <SiteHeader />
 
   <main class="detail-page">
-    <div class="detail-breadcrumb"><a href="/mimosnacaneca/">Início</a> / {product.category} / {product.name}</div>
+    <div class="detail-breadcrumb"><a href="/">Início</a> / {product.category} / {product.name}</div>
     <section class="detail-layout">
       <div class="detail-image">
         <img src={product.image} alt={product.alt} />
@@ -57,4 +57,16 @@ const whatsappUrl = `https://wa.me/${site.whatsappNumber}?text=${encodeURICompon
     </section>
   </main>
   <a class="mobile-buy" href={whatsappUrl} target="_blank" rel="noreferrer">Comprar <span>↗</span></a>
+  <script>
+    const buyButton = document.querySelector('.detail-button');
+    const mobileBuy = document.querySelector('.mobile-buy');
+
+    if (buyButton && mobileBuy) {
+      const observer = new IntersectionObserver(([entry]) => {
+        mobileBuy.classList.toggle('is-visible', !entry.isIntersecting);
+      }, { threshold: 0.1 });
+
+      observer.observe(buyButton);
+    }
+  </script>
 </Layout>

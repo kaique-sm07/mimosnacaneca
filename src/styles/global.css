@@ -20,7 +20,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; overflow-x: hidden; }
 body {
   background-color: var(--paper);
-  background-image: linear-gradient(rgba(245, 233, 222, .64), rgba(245, 233, 222, .64)), url('/mimosnacaneca/images/brand/background-roses.jpg');
+  background-image: linear-gradient(rgba(245, 233, 222, .64), rgba(245, 233, 222, .64)), url('/images/brand/background-roses.jpg');
   background-position: center top;
   background-size: cover;
   background-attachment: fixed;
@@ -201,8 +201,8 @@ em { font-family: 'Playfair Display', serif; font-weight: 500; }
   .detail-copy { width: 100%; }
   .detail-copy h1 { font-size: clamp(3.5rem, 15vw, 6rem); }
   .detail-info { gap: 15px; }
-  .mobile-buy { background: var(--red); bottom: 14px; color: var(--paper); display: flex; font: .8rem 'DM Mono', monospace; justify-content: space-between; left: 16px; padding: 18px 20px; position: fixed; right: 16px; text-transform: uppercase; z-index: 20; }
-  body:has(.mobile-buy) { padding-bottom: 80px; }
+  .mobile-buy { background: var(--red); bottom: 14px; color: var(--paper); display: flex; font: .8rem 'DM Mono', monospace; justify-content: space-between; left: 16px; opacity: 0; padding: 18px 20px; pointer-events: none; position: fixed; right: 16px; text-transform: uppercase; transform: translateY(20px); transition: opacity .2s ease, transform .2s ease; z-index: 20; }
+  .mobile-buy.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
   .catalog-page { padding-top: 25px; }
   .catalog-heading { margin: 55px 0 45px; }
   .site-footer { align-items: start; flex-direction: column; }
