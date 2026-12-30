@@ -140,9 +140,9 @@ em { font-family: 'Playfair Display', serif; font-weight: 500; }
 .detail-page { margin: 0 auto; max-width: 1240px; padding: 40px 5vw 120px; }
 .detail-breadcrumb { color: #777169; font: .61rem 'DM Mono', monospace; margin-bottom: 38px; text-transform: uppercase; }
 .detail-breadcrumb a { color: var(--ink); }
-.detail-layout { align-items: center; display: grid; gap: clamp(45px, 8vw, 130px); grid-template-columns: minmax(0, 1.1fr) minmax(280px, .75fr); }
+.detail-layout { align-items: start; display: grid; gap: clamp(45px, 8vw, 130px); grid-template-columns: minmax(0, 1.1fr) minmax(280px, .75fr); }
 .detail-image { background: #d7c6b7; position: relative; }
-.detail-image img { aspect-ratio: 1 / 1; object-fit: cover; width: 100%; }
+.detail-image img { height: auto; object-fit: contain; width: 100%; }
 .detail-copy h1 { font-size: clamp(3.8rem, 7vw, 7rem); margin-bottom: 28px; }
 .detail-description { font-size: 1rem; line-height: 1.6; max-width: 370px; }
 .detail-price { display: flex; flex-direction: column; font: 1rem 'DM Mono', monospace; margin: 32px 0; }

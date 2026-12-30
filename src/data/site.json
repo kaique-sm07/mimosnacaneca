@@ -7,21 +7,21 @@
   },
   "categories": [
     {
-      "name": "Cesta café da manhã",
-      "slug": "cesta-cafe-da-manha",
-      "kicker": "começar bem",
+      "name": "Buquê Make",
+      "slug": "buque-make",
+      "kicker": "beleza para presentear",
       "tone": "coffee"
     },
     {
-      "name": "Datas especiais",
-      "slug": "datas-especiais",
-      "kicker": "celebrar junto",
+      "name": "Buquê Skincare",
+      "slug": "buque-skincare",
+      "kicker": "cuidado em cada detalhe",
       "tone": "occasion"
     },
     {
-      "name": "Mimos especiais",
-      "slug": "mimos-especiais",
-      "kicker": "um gesto bonito",
+      "name": "Buquê Afeto",
+      "slug": "buque-afeto",
+      "kicker": "um gesto cheio de carinho",
       "tone": "love"
     }
   ],

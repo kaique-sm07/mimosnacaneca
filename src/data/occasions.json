@@ -1,26 +1,20 @@
 [
   {
-    "date": "08 · março",
-    "name": "Dia da Mulher",
-    "description": "carinho em cada detalhe",
+    "date": "01 · beleza",
+    "name": "Buquê Make",
+    "description": "maquiagem e brilho para presentear",
     "tone": "mothers"
   },
   {
-    "date": "maio · especial",
-    "name": "Dia das Mães",
-    "description": "presentes para quem cuida",
+    "date": "02 · autocuidado",
+    "name": "Buquê Skincare",
+    "description": "um ritual de cuidado em forma de mimo",
     "tone": "mothers-day"
   },
   {
-    "date": "para celebrar",
-    "name": "Amor & carinho",
-    "description": "pequenos presentes, grandes sentimentos",
+    "date": "03 · carinho",
+    "name": "Buquê Afeto",
+    "description": "doces, pelúcia e sentimentos",
     "tone": "love"
-  },
-  {
-    "date": "para começar bem",
-    "name": "Cesta café da manhã",
-    "description": "um bom dia em forma de presente",
-    "tone": "coffee"
   }
 ]
